@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In / Sign Up - Modern Auth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
+     <link rel="stylesheet" href="css/style.css">
+     <link rel="stylesheet" href="css/all.css">
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"> -->
+    <!-- <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css"> -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007f80',
+                        primaryDark: '#005a5b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .blob {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-delayed { animation: float 6s ease-in-out 3s infinite; }
+
+        /* Form Container Styles */
+        .form-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .form-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(30px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .form-container.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+            position: relative;
+        }
+
+        .text-transition {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-slate-900 transition-colors duration-300  p-4 bg-background-light dark:bg-background-dark">
+    <header class="flex justify-between items-start w-full h-16">
+        <div class="flex items-center justify-center gap-2">
+            <div class="flex size-10 bg-primary rounded-lg  items-center justify-center text-white shrink-0">
+                <i class="fa-brands fa-apple text-lg"></i>
+            </div>
+            <a href="/index.html">
+                <p class="text-xl font-800 tracking-tight text-primary">TECH<span class="text-slate-900 dark:text-white">CORE</span></p>
+            </a>                
+        </div>
+        <button class="flex items-center justify-center p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9" onclick="document.documentElement.classList.toggle('dark')">
+            <i class="bx bx-moon dark:hidden block font-medium text-2xl"></i>
+            <i class="bx bx-sun hidden dark:block font-medium text-2xl"></i>
+        </button>
+    </header>
+    <!-- Theme Toggle -->
+    
+
+    <!-- Main Card Container -->
+    <section class=" flex items-center justify-center">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl overflow-hidden max-w-5xl w-full flex flex-col md:flex-row min-h-[600px] transition-colors duration-300 ">
+            
+            <!-- Left Side: Welcome Panel (Always Visible) -->
+            <div class="md:w-1/2 bg-primary relative flex flex-col justify-center items-center text-white p-10 overflow-hidden">
+                
+                <!-- Abstract Shapes -->
+                <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+                    <div class="absolute top-10 left-10 w-64 h-64 bg-white opacity-10 blob animate-float"></div>
+                    <div class="absolute bottom-10 right-10 w-80 h-80 bg-white opacity-10 blob animate-float-delayed"></div>
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-white opacity-5 rounded-full blur-3xl"></div>
+                </div>
+
+                <!-- Content -->
+                <div class="relative z-10 text-center">
+                    <h2 id="welcome-title" class="text-4xl font-bold mb-4  text-transition">WELCOME</h2>
+                    <div class="w-16 h-1 bg-white mx-auto mb-8 rounded-full opacity-50"></div>
+                    <p id="welcome-subtitle" class="text-lg font-medium mb-6 opacity-90 text-transition">YOUR HEADLINE NAME</p>
+                    <p id="welcome-desc" class="text-sm opacity-75 max-w-xs mx-auto leading-relaxed text-transition">
+                        Experience the future of digital interaction. Secure, fast, and designed for you.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Side: Forms Container -->
+            <div class="md:w-1/2 bg-white dark:bg-slate-800 transition-colors duration-300">
+                <div class="form-wrapper">
+                    
+                    <!-- Sign In Form -->
+                    <div id="sign-in-form" class="form-container active">
+                        <div class="mb-8">
+                            <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-2">Sign in</h2>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Welcome back! Please enter your details.</p>
+                        </div>
+
+                        <form class="space-y-6">
+                            <!-- Email -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
+                                <div class="relative group">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-primary">
+                                        <i class="far fa-envelope"></i>
+                                    </div>
+                                    <input type="email" class="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm transition-all" placeholder="Enter your email" required>
+                                </div>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Password</label>
+                                <div class="relative group">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-primary">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <input type="password" id="signin-password" class="block w-full pl-10 pr-10 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm transition-all" placeholder="••••••••" required>
+                                    <button type="button" onclick="togglePassword('signin-password', 'signin-eye')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-primary">
+                                        <i class="far fa-eye" id="signin-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Options -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <input type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded cursor-pointer">
+                                    <label class="ml-2 block text-sm text-gray-600 dark:text-gray-400 cursor-pointer">Remember me</label>
+                                </div>
+                            </div>
+
+                            <!-- Submit -->
+                            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-medium text-white bg-primary hover:bg-primaryDark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all transform hover:-translate-y-0.5">
+                                Sign in
+                            </button>
+
+                           
+                        </form>
+
+                        <p class="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
+                            Don't have an account? 
+                            <button onclick="toggleAuth('signup')" class="font-medium text-primary hover:text-primaryDark focus:outline-none">Sign up</button>
+                        </p>
+                    </div>
+
+                    <!-- Sign Up Form -->
+                    <div id="sign-up-form" class="form-container">
+                        <div class="mb-8">
+                            <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-2">Create Account</h2>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Join us today! It takes less than a minute.</p>
+                        </div>
+
+                        <form class="space-y-6">
+                            <!-- Name -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Full Name</label>
+                                <div class="relative group">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-primary">
+                                        <i class="far fa-user"></i>
+                                    </div>
+                                    <input type="text" class="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm transition-all" placeholder="John Doe" required>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
+                                <div class="relative group">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-primary">
+                                        <i class="far fa-envelope"></i>
+                                    </div>
+                                    <input type="email" class="block w-full pl-10 pr-3 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm transition-all" placeholder="Enter your email" required>
+                                </div>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="space-y-2">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Password</label>
+                                <div class="relative group">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-primary">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <input type="password" id="signup-password" class="block w-full pl-10 pr-10 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-slate-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary sm:text-sm transition-all" placeholder="Create a password" required>
+                                    <button type="button" onclick="togglePassword('signup-password', 'signup-eye')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-primary">
+                                        <i class="far fa-eye" id="signup-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+ 
+                            <!-- Terms -->
+                            <div class="flex items-start">
+                                <div class="flex items-center h-5">
+                                    <input type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded cursor-pointer">
+                                </div>
+                                <div class="ml-2 text-sm">
+                                    <label class="font-medium text-gray-700 dark:text-gray-300">I agree to the <a href="#" class="text-primary hover:underline">Terms & Conditions</a></label>
+                                </div>
+                            </div>
+
+                            <!-- Submit -->
+                            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-medium text-white bg-primary hover:bg-primaryDark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all transform hover:-translate-y-0.5">
+                                Create Account
+                            </button>
+                        </form>
+
+                        <p class="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
+                            Already have an account? 
+                            <button onclick="toggleAuth('signin')" class="font-medium text-primary hover:text-primaryDark focus:outline-none">Sign in</button>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        // --- Password Toggle ---
+        function togglePassword(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+        // --- Auth Toggle Logic ---
+        const signInForm = document.getElementById('sign-in-form');
+        const signUpForm = document.getElementById('sign-up-form');
+        function toggleAuth(mode) {
+            const isSignUp = mode === 'signup';
+                if (isSignUp) {
+                    signUpForm.classList.add('active');
+                    signInForm.classList.remove('active');
+                } else {
+                    signInForm.classList.add('active');
+                    signUpForm.classList.remove('active');
+                }
+        }
+    </script>
+</body>
+</html>
+

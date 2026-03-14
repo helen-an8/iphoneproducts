@@ -1,0 +1,25 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.glass-header {
+    backdrop-filter: blur(12px);
+    background-color: rgba(245, 248, 248, 0.8);
+}
+.dark .glass-header {
+    background-color: rgba(15, 35, 35, 0.8);
+}
+.product-card:hover .quick-add {
+    opacity: 1;
+    transform: translateY(0);
+}
+main , section{
+    max-width: 1440px;
+    margin: 0 auto;
+}
+.active{
+    color: #007f80;
+    border-bottom:3px solid #007f80 ;
+
+}

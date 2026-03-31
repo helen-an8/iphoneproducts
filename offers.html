@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Special Offers - TechCore</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/all.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#007f80",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#000d0d",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass-header {
+            background: rgba(0, 13, 13, 0.85);
+        }
+        
+        /* Smooth Hero Section */
+        .hero-gradient {
+            background: linear-gradient(135deg, #ecfefe 0%, #e8f4f4 50%, #f0f7f7 100%);
+        }
+        .dark .hero-gradient {
+            background: linear-gradient(135deg, rgb(0, 0, 0) 0%, #001a1a 50%, #001414 100%);
+        }
+        
+        /* Product Card Styling */
+        .product-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .dark .product-card {
+            background: #0f172a;
+            border-color: #1e293b;
+        }
+        .product-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 127, 128, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        /* Category Tab */
+        .category-tab {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .category-tab.active {
+            color: #007f80;
+            font-weight: 700;
+        }
+        .category-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #007f80;
+        }
+        .category-tab:hover {
+            color: #007f80;
+        }
+        
+        /* Discount Badge */
+        .discount-badge {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        
+        /* Smooth Image Animation */
+        .hero-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-image {
+            will-change: transform;
+        }
+        
+        /* Price Styling */
+        .price-current {
+            color: #007f80;
+            font-weight: 700;
+        }
+        .price-old {
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #007f80;
+            border-radius: 4px;
+        }
+        
+        /* Soft shadows */
+        .soft-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden">
+
+    <!-- Sticky Glassmorphism Header -->
+    <header class="w-full h-20 border-b border-slate-200 glass-header dark:border-slate-800 flex items-center shadow-sm sticky top-0 z-50">
+        <div class="containerHeader max-w-[1440px] mx-auto w-full flex items-center justify-between gap-4 md:gap-8 px-4">
+            <div class="flex items-center gap-3 shrink-0">
+                <button class="lg:hidden text-2xl text-slate-700 dark:text-white" onclick="toggleresponsiveHeaderNav()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="hidden lg:flex items-center justify-center gap-2">
+                    <div class="flex size-10 bg-primary rounded-lg items-center justify-center text-white shrink-0">
+                        <i class="fa-brands fa-apple text-lg"></i>
+                    </div>
+                    <a href="/index.html">
+                        <p class="text-xl font-800 tracking-tight text-primary">TECH<span class="text-slate-900 dark:text-white">CORE</span></p>
+                    </a>                
+                </div>
+            </div> 
+            <nav class="hidden lg:block">
+                <ul class="flex items-center gap-6 text-sm font-medium">
+                    <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="about.html" data-key="AboutNav">About</a></li>
+                    <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" data-key="CategoriesNav">Categories</a></li>
+                    <li><a class="text-primary font-semibold whitespace-nowrap" href="offers.html" data-key="OffersNav">Offers</a></li>
+                    <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="contact.html" data-key="ContactusNav">Contact us</a></li>
+                </ul>
+            </nav>
+            <div class="hidden md:flex flex-1 max-w-md">
+                <div class="relative group w-full">
+                    <i class="fa-solid fa-magnifying-glass text-primary opacity-80 absolute top-1/2 -translate-y-1/2 left-3 text-sm"></i>
+                    <input class="w-full bg-slate-100 dark:bg-slate-800 border border-primary/20 rounded-lg pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all" placeholder="Search devices..." type="text"/>
+                </div>
+            </div>
+            <div class="flex items-center gap-1 md:gap-4 TeamActionsHeader">
+                <div class="hidden sm:flex items-center gap-1 text-[10px] text-xs font-bold border-r border-slate-200 dark:border-slate-700 pr-2 mr-1 cursor-pointer">
+                    <button onclick="setLanguage('en')" class="px-2 py-1 hover:bg-primary/10 rounded">EN</button>
+                    <button onclick="setLanguage('ar')" class="px-2 py-1 hover:bg-primary/10 rounded">AR</button>
+                </div>
+                <a class="flex items-center justify-center text-2xl p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9" onclick="document.documentElement.classList.toggle('dark')">
+                    <i class="bx bx-moon dark:hidden block"></i>
+                    <i class="bx bx-sun hidden dark:block"></i>
+                </a>
+                <a href="#" class="flex items-center justify-center relative p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9">
+                    <i class="bx bx-cart text-2xl"></i>
+                    <span class="absolute top-0 right-0 w-3 bg-primary text-xs text-white flex items-center justify-center rounded-full font-bold">0</span>
+                </a>
+                <button class="flex items-center justify-center relative p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9 cursor-pointer">
+                    <i class="bx bx-heart text-2xl"></i>
+                </button>
+                <div class="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden border border-slate-300 dark:border-slate-600">
+                    <img class="w-full h-full object-cover cursor-pointer" src="image/userProfile.webp" alt="user" loading="lazy" onclick="toggleAccount()">
+                </div>
+                <div class="hiddenDashboardAccount hidden w-64 md:w-80 p-6 bg-white rounded-2xl absolute top-20 right-1 shadow-2xl border border-slate-100 transition-all duration-300 ease-in-out z-50 dark:bg-slate-900 dark:text-gray-200 dark:border-slate-700" id="account">           
+                    <div class="mb-5 pb-3 border-b border-slate-50 dark:border-slate-600">
+                        <div class="flex justify-between">
+                            <div class="font-bold text-xl flex items-center gap-2" data-key="AccountSettings">
+                                <span class="w-1.5 h-6 bg-[#007f80] rounded-full"></span>
+                                Account Settings                            
+                            </div>
+                            <span class="cursor-pointer" onclick="toggleAccount()">
+                                <i class="fa-solid fa-xmark"></i>
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1" data-key="profilesecurity">Manage your profile and security</p>    
+                    </div>
+                    <div class="flex flex-col gap-3 w-full">                       
+                        <a href="login.html#sign-in-form" class="flex items-center justify-center gap-2 w-full h-12 bg-[#007f80] text-white font-semibold rounded-xl shadow-md hover:bg-[#006666] hover:shadow-lg active:scale-95 transition-all duration-200" data-key="login">
+                            <i class="fa-solid fa-right-to-bracket text-sm"></i>
+                            Login
+                        </a>
+                        <a href="login.html#sign-up-form" class="flex items-center justify-center gap-2 w-full h-12 bg-white text-[#007f80] font-semibold rounded-xl border-2 border-[#007f80]/10 hover:border-[#007f80] hover:bg-[#007f80]/5 active:scale-95 transition-all duration-200" data-key="CreateAccount">
+                            <i class="fa-solid fa-user-plus text-sm"></i>
+                            Create Account
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="responsiveHeaderNav" class="fixed inset-0 bg-black/50 z-[60] hidden backdrop-blur-sm lg:hidden">
+        <div class="containerResponsiveHeader w-3/4 h-full bg-white dark:bg-slate-900 p-6 container">
+            <div class="flex justify-between">
+                <div class="flex gap-2">
+                    <div class="flex size-10 bg-primary rounded-lg items-center justify-center text-white shrink-0">
+                        <i class="fa-brands fa-apple text-lg"></i>
+                    </div>
+                    <a href="/index.html">
+                        <p class="text-xl font-800 tracking-tight text-primary">TECH<span class="text-slate-900 dark:text-white">CORE</span></p>
+                    </a>                
+                </div> 
+                <div onclick="toggleresponsiveHeaderNav()"><i class="fa-solid fa-xmark text-xl"></i></div>                       
+            </div>
+            <br>
+            <ul class="flex flex-col gap-6 text-base font-medium">
+                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="about.html">About</a></li>
+                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#">Categories</a></li>
+                <li><a class="text-primary font-semibold whitespace-nowrap" href="offers.html">Offers</a></li>
+                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="contact.html">Contact us</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero Section - Clean & Eye-Friendly -->
+    <main class="hero-gradient min-h-screen flex items-center relative overflow-hidden border border-primary/5">
+        <!-- Subtle Background Elements -->
+        <div class="absolute top-20 right-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 left-20 w-72 h-72 bg-primary/20 rounded-full blur-3xl"></div>
+        
+        <div class="container max-w-[1440px] mx-auto px-4 md:px-8 relative z-10 -translate-y-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Content -->
+                <div data-aos="fade-right" data-aos-duration="1000">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary border border-primary/20 rounded-full text-sm font-semibold mb-6">
+                        <i class="fa-solid fa-tags"></i>
+                        Special Offers Up To 50% Off
+                    </div>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-slate-900 dark:text-white">
+                        Premium Apple <br>
+                        <span class="text-primary">Deals & Offers</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 max-w-lg mb-8 leading-relaxed">
+                        Discover incredible savings on authentic Apple products. From iPhones to MacBooks, find the perfect device at unbeatable prices.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#products" class="px-8 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-all shadow-lg shadow-primary/25">
+                            Shop Offers
+                        </a>
+                        <a href="#bundles" class="px-8 py-4 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary transition-all">
+                            View Bundles
+                        </a>
+                    </div>
+                    
+                    <!-- Trust Badges -->
+                    <div class="flex items-center gap-6 mt-10 pt-8 border-t border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                            <i class="fa-solid fa-shield-halved text-primary"></i>
+                            <span>Authentic Products</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                            <i class="fa-solid fa-truck-fast text-primary"></i>
+                            <span>Free Shipping</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                            <i class="fa-solid fa-rotate-left text-primary"></i>
+                            <span>14-Day Returns</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image with GSAP Animation -->
+                <div class="hero-image-container relative rounded-3xl overflow-hidden" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="relative z-10">
+                        <img id="heroImage" 
+                             src="https://images.unsplash.com/photo-1491933382434-500287f9b54b?w=800&h=600&fit=crop" 
+                             alt="Apple Products Collection" 
+                             class="hero-image w-full soft-shadow">
+                    </div>
+                    <!-- Floating Elements -->
+                    <div class="absolute -top-6 -right-6 bg-white dark:bg-slate-800 p-4 rounded-2xl soft-shadow" data-aos="zoom-in" data-aos-delay="600">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center text-red-500">
+                                <i class="fa-solid fa-fire text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-slate-900 dark:text-white">50%</div>
+                                <div class="text-xs text-slate-500">OFF</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Category Navigation -->
+    <section class="px-4 md:px-8 z-40 mt-24">
+        <div class="container max-w-[1440px] mx-auto">  
+            <ul class="productsName flex pb-6 flex-wrap gap-5" id="Categories">
+                <li><a class="active py-4 text-sm hover:text-primary font-bold px-2" href="#" >all products</a></li>
+                <li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#" data-category="IPHONE">iphone</a></li>
+                <li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#" data-category="IPAD">ipad</a></li>
+                <li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#" data-category="MAC">mac</a></li>
+                <li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#" data-category="WATCH">apple watch</a></li>
+                <li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#" data-category="AIRPODS">airpods</a></li>
+            </ul>
+        </div>
+    
+
+    <!-- Products Section -->
+        <div id="products" class="px-4 md:px-8 py-12 bg-slate-50 dark:bg-slate-950">
+            <div class="container max-w-[1440px] mx-auto">
+                <div class="flex items-center justify-between mb-8" data-aos="fade-up">
+                    <div>
+                        <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Featured Offers</h2>
+                        <p class="text-slate-500 mt-1">Handpicked deals just for you</p>
+                    </div>
+                    <button class="text-primary font-semibold text-sm hover:underline flex items-center gap-2">
+                        View All <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="productsGrid">
+                    <!-- Product 1 -->
+                    <div class="product-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="0">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1696446701796-da61225697cc?w=400&h=400&fit=crop" 
+                                alt="iPhone 15 Pro" 
+                                class="w-full h-64 object-cover">
+                            <div class="absolute top-3 left-3 px-3 py-1 discount-badge text-white text-xs font-bold rounded-full">
+                                -20%
+                            </div>
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 dark:bg-slate-800/90 rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-1 text-slate-900 dark:text-white">iPhone 15 Pro</h3>
+                            <p class="text-slate-500 text-sm mb-3">256GB - Natural Titanium</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <span class="text-xs text-slate-400 ml-1">(128)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="price-current text-xl">$999</span>
+                                    <span class="price-old text-sm ml-2">$1,199</span>
+                                </div>
+                                <button class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop" 
+                                alt="MacBook Air M3" 
+                                class="w-full h-64 object-cover">
+                            <div class="absolute top-3 left-3 px-3 py-1 discount-badge text-white text-xs font-bold rounded-full">
+                                -15%
+                            </div>
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 dark:bg-slate-800/90 rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-1 text-slate-900 dark:text-white">MacBook Air M3</h3>
+                            <p class="text-slate-500 text-sm mb-3">13.6" - Midnight - 512GB</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star-half-stroke text-yellow-400 text-xs"></i>
+                                <span class="text-xs text-slate-400 ml-1">(89)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="price-current text-xl">$1,099</span>
+                                    <span class="price-old text-sm ml-2">$1,299</span>
+                                </div>
+                                <button class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=400&fit=crop" 
+                                alt="iPad Pro" 
+                                class="w-full h-64 object-cover">
+                            <div class="absolute top-3 left-3 px-3 py-1 discount-badge text-white text-xs font-bold rounded-full">
+                                -25%
+                            </div>
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 dark:bg-slate-800/90 rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-1 text-slate-900 dark:text-white">iPad Pro 12.9"</h3>
+                            <p class="text-slate-500 text-sm mb-3">M2 - Space Gray - 256GB</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <span class="text-xs text-slate-400 ml-1">(256)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="price-current text-xl">$999</span>
+                                    <span class="price-old text-sm ml-2">$1,329</span>
+                                </div>
+                                <button class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="product-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=400&h=400&fit=crop" 
+                                alt="AirPods Pro 2" 
+                                class="w-full h-64 object-cover">
+                            <div class="absolute top-3 left-3 px-3 py-1 discount-badge text-white text-xs font-bold rounded-full">
+                                -30%
+                            </div>
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 dark:bg-slate-800/90 rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-1 text-slate-900 dark:text-white">AirPods Pro 2</h3>
+                            <p class="text-slate-500 text-sm mb-3">USB-C - Active Noise Cancellation</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <span class="text-xs text-slate-400 ml-1">(1,203)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="price-current text-xl">$179</span>
+                                    <span class="price-old text-sm ml-2">$249</span>
+                                </div>
+                                <button class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 5 -->
+                    <div class="product-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="0">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=400&fit=crop" 
+                                alt="Apple Watch Series 9" 
+                                class="w-full h-64 object-cover">
+                            <div class="absolute top-3 left-3 px-3 py-1 discount-badge text-white text-xs font-bold rounded-full">
+                                -18%
+                            </div>
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 dark:bg-slate-800/90 rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-1 text-slate-900 dark:text-white">Apple Watch Series 9</h3>
+                            <p class="text-slate-500 text-sm mb-3">45mm - Midnight Aluminum</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star-half-stroke text-yellow-400 text-xs"></i>
+                                <span class="text-xs text-slate-400 ml-1">(432)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="price-current text-xl">$349</span>
+                                    <span class="price-old text-sm ml-2">$429</span>
+                                </div>
+                                <button class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 6 -->
+                    <div class="product-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1625723044792-44de16ccb4e9?w=400&h=400&fit=crop" 
+                                alt="Mac Mini M2" 
+                                class="w-full h-64 object-cover">
+                            <div class="absolute top-3 left-3 px-3 py-1 discount-badge text-white text-xs font-bold rounded-full">
+                                -22%
+                            </div>
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 dark:bg-slate-800/90 rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-1 text-slate-900 dark:text-white">Mac Mini M2</h3>
+                            <p class="text-slate-500 text-sm mb-3">8GB RAM - 256GB SSD - Silver</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <span class="text-xs text-slate-400 ml-1">(67)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="price-current text-xl">$499</span>
+                                    <span class="price-old text-sm ml-2">$599</span>
+                                </div>
+                                <button class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 7 -->
+                    <div class="product-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1561154464-82e9adf32764?w=400&h=400&fit=crop" 
+                                alt="iPad Air M2" 
+                                class="w-full h-64 object-cover">
+                            <div class="absolute top-3 left-3 px-3 py-1 discount-badge text-white text-xs font-bold rounded-full">
+                                -20%
+                            </div>
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 dark:bg-slate-800/90 rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-1 text-slate-900 dark:text-white">iPad Air M2</h3>
+                            <p class="text-slate-500 text-sm mb-3">11" - Blue - 128GB</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <span class="text-xs text-slate-400 ml-1">(189)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="price-current text-xl">$559</span>
+                                    <span class="price-old text-sm ml-2">$699</span>
+                                </div>
+                                <button class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 8 -->
+                    <div class="product-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1572569028738-411a197b83cd?w=400&h=400&fit=crop" 
+                                alt="HomePod mini" 
+                                class="w-full h-64 object-cover">
+                            <div class="absolute top-3 left-3 px-3 py-1 discount-badge text-white text-xs font-bold rounded-full">
+                                -35%
+                            </div>
+                            <button class="absolute top-3 right-3 w-9 h-9 bg-white/90 dark:bg-slate-800/90 rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-semibold text-lg mb-1 text-slate-900 dark:text-white">HomePod mini</h3>
+                            <p class="text-slate-500 text-sm mb-3">Space Gray - 360° Audio</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                                <i class="fa-solid fa-star-half-stroke text-yellow-400 text-xs"></i>
+                                <span class="text-xs text-slate-400 ml-1">(324)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="price-current text-xl">$64</span>
+                                    <span class="price-old text-sm ml-2">$99</span>
+                                </div>
+                                <button class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load More -->
+                <div class="mt-12 text-center" data-aos="fade-up">
+                    <button class="px-8 py-4 bg-white dark:bg-slate-800 border-2 border-primary text-primary font-semibold rounded-xl hover:bg-primary hover:text-white transition-all duration-300">
+                        Load More Products
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bundle Deals Section -->
+    <section id="bundles" class="px-4 md:px-8 py-16 bg-white dark:bg-slate-900">
+        <div class="container max-w-[1440px] mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-2">Bundle Deals</h2>
+                <p class="text-slate-500">Save more when you buy together</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Bundle 1 -->
+                <div class="bg-gradient-to-br from-primary/5 to-primary/10 dark:from-primary/10 dark:to-primary/5 rounded-3xl p-8 border border-primary/20" data-aos="fade-right">
+                    <div class="flex flex-col lg:flex-row gap-6 items-center">
+                        <div class="flex-1">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/20 text-primary rounded-full text-xs font-bold mb-4">
+                                <i class="fa-solid fa-gift"></i>
+                                SAVE $300
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white">Creative Pro Bundle</h3>
+                            <p class="text-slate-600 dark:text-slate-300 mb-4 text-sm">MacBook Pro 14" + AirPods Max + Magic Mouse</p>
+                            <div class="flex items-center gap-4 mb-6">
+                                <span class="text-3xl font-bold text-primary">$2,499</span>
+                                <span class="text-lg text-slate-400 line-through">$2,799</span>
+                            </div>
+                            <button class="px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-colors w-full">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <div class="flex gap-3">
+                            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=120&h=120&fit=crop" class="w-20 h-20 object-cover rounded-xl shadow-md" alt="MacBook">
+                            <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=120&h=120&fit=crop" class="w-20 h-20 object-cover rounded-xl shadow-md" alt="AirPods">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bundle 2 -->
+                <div class="bg-gradient-to-br from-purple-500/5 to-purple-500/10 dark:from-purple-500/10 dark:to-purple-500/5 rounded-3xl p-8 border border-purple-500/20" data-aos="fade-left">
+                    <div class="flex flex-col lg:flex-row gap-6 items-center">
+                        <div class="flex-1">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 bg-purple-500/20 text-purple-600 rounded-full text-xs font-bold mb-4">
+                                <i class="fa-solid fa-gift"></i>
+                                SAVE $150
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white">Mobile Essentials</h3>
+                            <p class="text-slate-600 dark:text-slate-300 mb-4 text-sm">iPhone 15 + AirPods Pro + MagSafe Charger</p>
+                            <div class="flex items-center gap-4 mb-6">
+                                <span class="text-3xl font-bold text-purple-600">$1,049</span>
+                                <span class="text-lg text-slate-400 line-through">$1,199</span>
+                            </div>
+                            <button class="px-6 py-3 bg-purple-600 text-white font-semibold rounded-xl hover:bg-purple-700 transition-colors w-full">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <div class="flex gap-3">
+                            <img src="https://images.unsplash.com/photo-1696446701796-da61225697cc?w=120&h=120&fit=crop" class="w-20 h-20 object-cover rounded-xl shadow-md" alt="iPhone">
+                            <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=120&h=120&fit=crop" class="w-20 h-20 object-cover rounded-xl shadow-md" alt="AirPods">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="px-4 md:px-8 py-16 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+        <div class="container max-w-[1440px] mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center text-primary text-2xl">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Free Express Shipping</h3>
+                    <p class="text-slate-500 text-sm">On all orders over $100</p>
+                </div>
+                <div class="p-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center text-primary text-2xl">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">2-Year Warranty</h3>
+                    <p class="text-slate-500 text-sm">Full coverage on all products</p>
+                </div>
+                <div class="p-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center text-primary text-2xl">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Easy Returns</h3>
+                    <p class="text-slate-500 text-sm">30-day return policy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="px-4 md:px-8 pb-20">
+        <div class="bg-primary/5 dark:bg-primary/10 rounded-3xl p-8 md:p-16 flex flex-col items-center text-center space-y-8" data-aos="fade-up">
+            <div class="space-y-2">
+                <h3 class="text-3xl md:text-4xl font-bold">Stay in the Loop</h3>
+                <p class="text-slate-500">Subscribe for exclusive offers and early access to sales</p>
+            </div>
+            <div class="w-full max-w-md flex flex-col sm:flex-row gap-2">
+                <input class="flex-1 bg-white dark:bg-slate-800 border-none rounded-lg px-6 py-4 focus:ring-2 focus:ring-primary/20" placeholder="Enter your email" type="email"/>
+                <button class="px-8 py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-colors">Subscribe</button>
+            </div>
+            <p class="text-xs text-slate-400 uppercase font-bold tracking-widest">No spam, just deals</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 px-6 lg:px-20 py-12">
+        <div class="max-w-[1440px] mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 mb-12">
+                <div class="col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+                            <i class="fa-brands fa-apple"></i>
+                        </div>
+                        <h3 class="text-lg font-bold tracking-tight text-primary">TECH<span class="text-black dark:text-gray-100">CORE</span></h3>
+                    </div>
+                    <p class="text-slate-500 text-sm max-w-xs">Building the bridge between today's lifestyle and tomorrow's technology.</p>
+                    <div class="flex gap-4 text-xl">
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-solid fa-earth-americas"></i></a>
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-solid fa-at"></i></a>
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-brands fa-hubspot"></i></a>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <h6 class="font-bold text-sm">Shop</h6>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li><a class="hover:text-primary" href="#">Wearables</a></li>
+                        <li><a class="hover:text-primary" href="#">Audio</a></li>
+                        <li><a class="hover:text-primary" href="#">Computing</a></li>
+                        <li><a class="hover:text-primary" href="#">Gaming</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h6 class="font-bold text-sm">Support</h6>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li><a class="hover:text-primary" href="#">Order Tracking</a></li>
+                        <li><a class="hover:text-primary" href="#">Returns</a></li>
+                        <li><a class="hover:text-primary" href="#">FAQs</a></li>
+                        <li><a class="hover:text-primary" href="#">Warranty</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h6 class="font-bold text-sm">Company</h6>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li><a class="hover:text-primary" href="#">About Us</a></li>
+                        <li><a class="hover:text-primary" href="#">Sustainability</a></li>
+                        <li><a class="hover:text-primary" href="#">Careers</a></li>
+                        <li><a class="hover:text-primary" href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h6 class="font-bold text-sm">Legal</h6>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+                        <li><a class="hover:text-primary" href="#">Terms of Service</a></li>
+                        <li><a class="hover:text-primary" href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-medium">
+                <p>&copy;2026 TechCore E-commerce. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <span>Designed for High Performance</span>
+                    <div class="flex gap-3 text-lg">
+                        <i class="fa-brands fa-amazon-pay"></i>
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script src="Js/script.js"></script>
+    <script src="Js/language.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 50
+        });
+
+        // GSAP Hero Image Animation - Smooth and Eye-Friendly
+        gsap.registerPlugin();
+        
+        // Gentle floating animation for hero image
+        gsap.to("#heroImage", {
+            y: -15,
+            duration: 3,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1
+        });
+
+        // Subtle scale on hover
+        const heroImage = document.getElementById('heroImage');
+        heroImage.addEventListener('mouseenter', () => {
+            gsap.to(heroImage, {
+                scale: 1.02,
+                duration: 0.5,
+                ease: "power2.out"
+            });
+        });
+        
+        heroImage.addEventListener('mouseleave', () => {
+            gsap.to(heroImage, {
+                scale: 1,
+                duration: 0.5,
+                ease: "power2.out"
+            });
+        });
+
+        // Category Tab Switching
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

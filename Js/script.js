@@ -33,6 +33,10 @@ function toggleAccount(){
   account.classList.toggle('hidden');
 }
 //=============< products >======================
+        // Check saved theme
+// if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+//     document.documentElement.classList.add('dark') || light
+// }
 const allproductsapp = document.querySelector("#allproductsapp")
 const allproducts = [
   {

@@ -7,7 +7,7 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cantata+One&family=Carter+One&family=Ms+Madi&family=Playwrite+NO:wght@100..400&family=Public+Sans:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Story+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/all.css">
 <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
@@ -33,11 +33,10 @@
 <body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300" >
 <!-- Sticky Glassmorphism Header -->
 <header class="w-full h-20 border-b border-slate-200 glass-header  dark:border-slate-800 flex items-center  shadow-sm sticky top-0 z-50">
-    <!-- sticky top-0 z-50 glass-header border-b border-primary/10 px-4 lg:px-20 py-4  -->
-    <div class="max-w-[1440px] mx-auto w-full flex items-center justify-between gap-4 md:gap-8 px-4">
-        
+    <div class="containerHeader max-w-[1440px] mx-auto w-full flex items-center justify-between gap-4 md:gap-8 px-4">
+        <!-- logo header -->
         <div class="flex items-center gap-3 shrink-0">
-            <button class="lg:hidden text-2xl text-slate-700 dark:text-white" onclick="toggleMobileMenu()">
+            <button class="lg:hidden text-2xl text-slate-700 dark:text-white" onclick="toggleresponsiveHeaderNav()">
                 <i class="fa-solid fa-bars"></i>
             </button>
             <div class="hidden lg:flex items-center justify-center gap-2">
@@ -48,79 +47,79 @@
                     <p class="text-xl font-800 tracking-tight text-primary">TECH<span class="text-slate-900 dark:text-white">CORE</span></p>
                 </a>                
             </div>
-
-        </div>
-
+        </div> 
+        <!-- nav main -->
         <nav class="hidden lg:block">
             <ul class="flex items-center gap-6 text-sm font-medium">
-                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" data-key="AboutNav">About</a></li>
+                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="about.html"AboutNav">About</a></li>
                 <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" data-key="CategoriesNav">Categories</a></li>
                 <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" data-key="DealsNav">Deals</a></li>
-                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" data-key="ContactusNav">Contact us</a></li>
+                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="contact.html" data-key="ContactusNav">Contact us</a></li>
             </ul>
         </nav>
-
+        <!-- search product -->
         <div class="hidden md:flex flex-1 max-w-md">
             <div class="relative group w-full">
                 <i class="fa-solid fa-magnifying-glass text-primary opacity-80 absolute top-1/2 -translate-y-1/2 left-3 text-sm"></i>
                 <input class="w-full bg-slate-100 dark:bg-slate-800 border border-primary/20 rounded-lg pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all" placeholder="Search devices..." type="text"/>
             </div>
         </div>
-
-        <div class="flex items-center gap-1 md:gap-4">
-            <div class="hidden sm:flex items-center gap-1 text-[10px] text-xs font-bold border-r border-slate-200 dark:border-slate-700 pr-2 mr-1">
+                    
+        <div class="flex items-center gap-1 md:gap-4 TeamActionsHeader">
+         <!-- EN AR language -->   
+            <div class="hidden sm:flex items-center gap-1 text-[10px] text-xs font-bold border-r border-slate-200 dark:border-slate-700 pr-2 mr-1 cursor-pointer">
                 <button onclick="setLanguage('en')" class="px-2 py-1 hover:bg-primary/10 rounded">EN</button>
                 <button onclick="setLanguage('ar')" class="px-2 py-1 hover:bg-primary/10 rounded">AR</button>
             </div>
-            
-
-            <button class="flex items-center justify-center p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9" onclick="document.documentElement.classList.toggle('dark')">
-                <i class="bx bx-moon dark:hidden block font-medium text-2xl"></i>
-                <i class="bx bx-sun hidden dark:block font-medium text-2xl"></i>
-            </button>
-
-            <button class="flex items-center justify-center relative p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9">
-                <i class="bx bx-cart text-2xl"></i>
+            <!-- dark light mode  -->
+            <a class="flex items-center justify-center p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9" onclick="document.documentElement.classList.toggle('dark')">
+                <i class="fa-solid fa-moon dark:hidden block font-medium text-xl -rotate-12"></i>
+                <i class="fa-solid fa-sun hidden dark:block font-medium text-xl"></i>
+            </a>
+            <!-- cart -->
+            <a href="#" class="flex items-center justify-center relative p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9">
+                <i class="fa-solid fa-cart-shopping text-xl"></i>
                 <span class="absolute top-0 right-0 w-3 bg-primary text-xs text-white flex items-center justify-center rounded-full font-bold">0</span>
+            </a>
+            <!-- favorite -->
+            <button class="flex items-center justify-center relative p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9 cursor-pointer">
+                <i class="fa-solid fa-heart text-2xl"></i>
             </button>
-
+            <!-- account -->
             <div class="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden border border-slate-300 dark:border-slate-600">
                 <img class="w-full h-full object-cover cursor-pointer" src="image/userProfile.webp" alt="user" loading="lazy" onclick="toggleAccount()">
             </div>
-            <div class="hidden w-64 md:w-80 p-6 bg-white rounded-2xl absolute top-20 right-1 shadow-2xl border border-slate-100 transition-all duration-300 ease-in-out z-50" id="account">
-                
-                <div class="mb-5 pb-3 border-b border-slate-50 ">
+            <!-- dashbourd account -->
+            <div class="hiddenDashboardAccount hidden w-64 md:w-80 p-6 bg-white rounded-2xl absolute top-20 right-1 shadow-2xl border border-slate-100 transition-all duration-300 ease-in-out z-50  dark:bg-slate-900 dark:text-gray-200 dark:border-slate-700" id="account">           
+                <div class="mb-5 pb-3 border-b border-slate-50 dark:border-slate-600">
                     <div class=" flex justify-between">
-                        <div class="font-bold text-xl text-slate-800 flex items-center gap-2">
+                        <div class="font-bold text-xl  flex items-center gap-2" data-key="AccountSettings">
                             <span class="w-1.5 h-6 bg-[#007f80] rounded-full"></span>
                             Account Settings                            
                         </div>
-                        <a href="" onclick="toggleAccount()">
+                        <span class="cursor-pointer" onclick="toggleAccount()">
                             <i class="fa-solid fa-xmark"></i>
-                        </a>
+                        </span>
                     </div>
-                    <p class="text-xs text-slate-400 mt-1">Manage your profile and security</p>
-                    
+                    <p class="text-xs text-slate-400 mt-1" data-key="profilesecurity">Manage your profile and security</p>    
                 </div>
-
-                <div class="flex flex-col gap-3 w-full">
-                    
-                    <a href="login.html#sign-in-form" class="flex items-center justify-center gap-2 w-full h-12 bg-[#007f80] text-white font-semibold rounded-xl shadow-md hover:bg-[#006666] hover:shadow-lg active:scale-95 transition-all duration-200">
+                <div class="flex flex-col gap-3 w-full">                       
+                    <a href="login.html#sign-in-form" class="flex items-center justify-center gap-2 w-full h-12 bg-[#007f80] text-white font-semibold rounded-xl shadow-md hover:bg-[#006666] hover:shadow-lg active:scale-95 transition-all duration-200" data-key="login">
                         <i class="fa-solid fa-right-to-bracket text-sm"></i>
                         Login
                     </a>
-
-                    <a href="login.html#sign-up-form" class="flex items-center justify-center gap-2 w-full h-12 bg-white text-[#007f80] font-semibold rounded-xl border-2 border-[#007f80]/10 hover:border-[#007f80] hover:bg-[#007f80]/5 active:scale-95 transition-all duration-200">
+                    <a href="login.html#sign-up-form" class="flex items-center justify-center gap-2 w-full h-12 bg-white text-[#007f80] font-semibold rounded-xl border-2 border-[#007f80]/10 hover:border-[#007f80] hover:bg-[#007f80]/5 active:scale-95 transition-all duration-200" data-key="CreateAccount">
                         <i class="fa-solid fa-user-plus text-sm"></i>
                         Create Account
                     </a>
-
                 </div>
-            </div>
-        </div>
+            </div><!-- hiddenDashboardAccount -->
+        </div><!-- TeamActionsHeader -->
+    </div><!-- containerHeader -->
 </header>
-<div id="mobileMenu" class="fixed inset-0 bg-black/50 z-[60] hidden backdrop-blur-sm lg:hidden">
-    <div class="w-3/4 h-full bg-white dark:bg-slate-900 p-6">
+<div id="responsiveHeaderNav" class="fixed inset-0 bg-black/50 z-[60] hidden backdrop-blur-sm lg:hidden">
+    <div class="containerResponsiveHeader w-3/4 h-full bg-white dark:bg-slate-900 p-6 container">
+        <!-- logo -->
         <div class="flex justify-between">
 
             <div class="flex gap-2">
@@ -131,318 +130,210 @@
                     <p class="text-xl font-800 tracking-tight text-primary">TECH<span class="text-slate-900 dark:text-white">CORE</span></p>
                 </a>                
             </div> 
-            <div class="" onclick="toggleMobileMenu()"><a href="" ><i class="fa-solid fa-xmark"></i></a></div>                       
+            <div class="" onclick="toggleresponsiveHeaderNav()"><a href="" ><i class="fa-solid fa-xmark"></i></a></div>                       
         </div>
-
         <br>
+        <!-- nav -->
         <ul class="flex flex-col gap-6 text-base font-medium">
-            <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" onclick="toggleMobileMenu()">About</a></li>
-            <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" onclick="toggleMobileMenu()">Categories</a></li>
-            <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" onclick="toggleMobileMenu()">Deals</a></li>
-            <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" onclick="toggleMobileMenu()">Contact us</a></li>
+            <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="about.html" onclick="toggleresponsiveHeaderNav()" data-key="AboutNav">About</a></li>
+            <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" onclick="toggleresponsiveHeaderNav()" data-key="CategoriesNav">Categories</a></li>
+            <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" onclick="toggleresponsiveHeaderNav()" data-key="DealsNav">Deals</a></li>
+            <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="contact.html" onclick="toggleresponsiveHeaderNav()" data-key="ContactusNav">Contact us</a></li>
             <li class="flex items-center gap-1 text-xs">
                 <button onclick="setLanguage('en')" class="px-2 py-1 hover:bg-primary/10 rounded">EN</button>
                 <button onclick="setLanguage('ar')" class="px-2 py-1 hover:bg-primary/10 rounded">AR</button>
             </li>
         </ul>
         <br>
+        <!-- EN AR language -->
         <div class="flex flex-1 max-w-md">
             <div class="relative group w-full">
                 <i class="fa-solid fa-magnifying-glass text-primary opacity-80 absolute top-1/2 -translate-y-1/2 left-3 text-sm"></i>
                 <input class="w-full bg-slate-100 dark:bg-slate-800 border border-primary/20 rounded-lg pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all" placeholder="Search devices..." type="text"/>
             </div>
         </div>
-    </div>
-</div>
-
+    </div><!-- containerResponsiveHeader -->
+</div><!-- responsiveHeaderNav -->
+<!-- =======================<main>================================= -->
 <main class="p-4 md:p-8 ">
-<!-- Hero Section with Product Slider Concept -->
-<div class="relative overflow-hidden rounded-xl bg-slate-900 min-h-[900px] md:min-h-[38rem] flex items-center">
-<!-- Abstract Gradient Background -->
-<div class="absolute inset-0 opacity-40">
-<div class="absolute top-[-10%] right-[-10%] w-[50%] h-[80%] bg-primary rounded-full blur-[120px]"></div>
-<div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[60%] bg-primary/40 rounded-full blur-[100px]"></div>
-</div>
-<div class="relative z-10 w-full px-8 md:px-20 flex justify-between flex-col lg:flex-row gap-12 items-center">
-<div class="space-y-6">
-<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/20 text-primary border border-primary/30 rounded-full text-xs font-bold tracking-widest uppercase">
-    New Release
-</div>
-<h1 class="text-4xl md:text-7xl font-900 text-white leading-tight">
-    The Future <br/><span class="text-primary">of Sound.</span>
-</h1>
-<p class="text-slate-400 text-lg max-w-md">
-    Experience studio-grade audio with the all-new Aero-X noise canceling headphones. Redefining high-fidelity for the next generation.
-</p>
-<div class="flex flex-wrap gap-4 pt-4">
-<button class="px-8 py-4 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-all transform hover:scale-105">
-    Pre-order Now
-</button>
-<button class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-lg border border-white/20 transition-all">
-    Learn More
-</button>
-</div>
-</div>
-<!-- Product Image Container -->
-<div class="relative  sm:h-96 h-72 w-96 "> <div id="slider" class="relative w-full h-full cursor-pointer transition-transform duration-700 hover:scale-110">
-    <img
-      class="slide absolute inset-0 w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,127,128,0.3)] transition-opacity duration-700 opacity-100"
-      src="image/airpodsproMain.webp"
-    />
-    <img
-      class="slide absolute inset-0 w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,127,128,0.3)] transition-opacity duration-700 opacity-0"
-      src="image/iphone17Main.webp"
-    />
-    <img
-      class="slide absolute inset-0 w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,127,128,0.3)] transition-opacity duration-700 opacity-0"
-      src="image/applewatchseriesMain.webp"
-    />
-  </div>
+    <!-- Hero Section with Product Slider Concept -->
+    <div class="relative overflow-hidden rounded-xl bg-slate-900 min-h-[900px] md:min-h-[38rem] flex items-center">
+        <!-- Abstract Gradient Background -->
+        <div class="absolute inset-0 opacity-40">
+            <div class="absolute top-[-10%] right-[-10%] w-[50%] h-[80%] bg-primary rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[60%] bg-primary/40 rounded-full blur-[100px]"></div>
+        </div>
+        <div class="relative z-10 w-full px-8 md:px-20 flex justify-between flex-col lg:flex-row gap-12 items-center">
+            <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/20 text-primary border border-primary/30 rounded-full text-xs font-bold tracking-widest uppercase" data-key="AppleProsuctMain">
+                apple products
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight space-y-2">
+                <p data-key="titleMain">Shop Latest</p><p class="text-primary" data-key="titleMainAppleModels">Apple Models</p>
+            </h1>
+            <p class="text-slate-400 text-lg max-w-md" data-key="descMain">
+                Discover the power and elegance of original Apple technology for your ultimate premium digital lifestyle.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-4">
+            <a href="product.html" class="px-8 py-4 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-all transform hover:scale-105" data-key="ShopNowMain">
+                Shop now
+            </a>
+            <a href="about.html" class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-lg border border-white/20 transition-all" data-key="AboutMain">
+                About Us
+            </a>
+            </div>
+            </div>
+            <!-- Product Image Container -->
+            <div class="relative  sm:h-96 h-72 w-96 "> 
+                <div id="slider" class="relative w-full h-full cursor-pointer transition-transform duration-700 hover:scale-110">
+                    <img class="slide absolute inset-0 w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,127,128,0.3)] transition-opacity duration-700 opacity-100" src="image/airpodsproMain.webp"/>
+                    <img class="slide absolute inset-0 w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,127,128,0.3)] transition-opacity duration-700 opacity-0" src="image/iphone17Main.webp"/>
+                    <img class="slide absolute inset-0 w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,127,128,0.3)] transition-opacity duration-700 opacity-0" src="image/applewatchseriesMain.webp"/>
+                </div>
 
-  <div class="flex justify-center gap-2 mt-10 absolute left-[43%] -translate-y-8">
-    <button class="dot size-2 rounded-full bg-primary"></button>
-    <button class="dot size-2 rounded-full bg-white/30"></button>
-    <button class="dot size-2 rounded-full bg-white/30"></button>
-  </div>
-</div>
-</div>
-</div> 
+                <div class="flex justify-center gap-2 mt-10 absolute left-[43%] -translate-y-8">
+                    <button class="dot size-2 rounded-full bg-primary"></button>
+                    <button class="dot size-2 rounded-full bg-white/30"></button>
+                    <button class="dot size-2 rounded-full bg-white/30"></button>
+                </div>
+            </div>
+        </div>
+    </div> 
 </main>
 <!-- producrs -->
 <section class="px-4 md:px-8 py-6">
-<!-- Categories / Tabs -->    
-<ul class="flex pb-6 flex-wrap gap-5" id="productsName">
-<li><a class="active py-4 text-sm hover:text-primary font-bold px-2" href="#">all products</a></li>
-<li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#">iphone</a></li>
-<li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#">ipad</a></li>
-<li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#">mac</a></li>
-<li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#">apple watch</a></li>
-<li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#">airpods</a></li>
-<li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#">accessories</a></li>
-</ul>
-<div class=" border-b border-slate-200 dark:border-slate-800 translate-y-7 md:-translate-y-3"></div>
-<button class="md:hidden  items-center gap-2 font-bold text-primary group">
-     <span class="text-sm flex items-center gap-2">Filter<i class="fa-classic fa-solid fa-sliders"></i></span>
-</button>
-<!-- Product Grid -->
-<div class="flex items-center justify-between mb-8 pt-8">
-<h3 class="text-2xl font-bold">Featured Collection</h3>
-<button class="text-primary font-bold text-sm hover:underline">View All</button>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-<!-- Product Card 1 -->
-<div class="product-card group bg-white dark:bg-slate-900/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800 transition-all hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1">
-<div class="relative aspect-square overflow-hidden bg-slate-50 dark:bg-slate-800/50">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Sleek modern smartwatch with teal strap" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj2pVT6w9NLLDhsl1ALC9NL4bayz-3NZm2ob59xoe73VfZAnBSQjNllFVzbNvtSw-lARIcvgqQu55mvg0m7kHWwTORzQE_azI8NzbbUfqdyOyxEH6KWlZPaJSm6R8e9sk5OZvhD4wvwgD7vXpv9rtDyurl94F_eC97lVvYxebiBby7LCwzIXTrjtWlc2Zjq74IFxVyuADdstlKMMxb74rwdE4tdcz6IhYbL3Rj8cO8wIyu79fSdImeoZivjdfEIK-5ACU7tT7lCRo"/>
-<div class="quick-add absolute inset-x-4 bottom-4 opacity-0 transform translate-y-4 transition-all duration-300">
-<button class="w-full py-3 bg-primary text-white font-bold rounded-lg shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
-<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Quick Add
-                            </button>
-</div>
-<button class="absolute top-4 right-4 size-10 bg-white/80 dark:bg-slate-900/80 backdrop-blur rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors">
-<span class="material-symbols-outlined">favorite</span>
-</button>
-</div>
-<div class="p-5">
-<p class="text-xs font-bold text-primary/70 uppercase tracking-widest mb-1">Wearables</p>
-<h4 class="text-lg font-bold group-hover:text-primary transition-colors">UltraWatch Pro</h4>
-<p class="text-slate-500 dark:text-slate-400 text-sm mb-3">Titanium Edition • Deep Teal</p>
-<div class="flex items-center justify-between">
-<span class="text-xl font-800">$399.00</span>
-<div class="flex items-center text-amber-500">
-<span class="material-symbols-outlined text-sm fill-1">star</span>
-<span class="text-xs font-bold ml-1 text-slate-600 dark:text-slate-400">4.9</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Product Card 2 -->
-<div class="product-card group bg-white dark:bg-slate-900/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800 transition-all hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1">
-<div class="relative aspect-square overflow-hidden bg-slate-50 dark:bg-slate-800/50">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Wireless earbuds in minimalist charging case" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDM9HQpufUNYc5FEtjfsZnHjx63Bpu606DPFhU5itRgfyLFba0GfmRljrdE2W2XBqSSjEvRH3yc5qyJUHujmpHxJXFA6FMR95-IdODqXasSjDEndm1EAOoPQhWu7L8-bt098M4f6-k8nPmY1s3Q6Wg1EAnwtyPfMbB0qJTVaHfbN3Ow0WYCGVMmKRw3p_1CwDU6KjWkSSLHxelVlj7HswsDpRUaZqVnJqeqv2EICW6S3bFPyphTQe1YeaVf6tISpwk6-O20UbQzvk"/>
-<div class="quick-add absolute inset-x-4 bottom-4 opacity-0 transform translate-y-4 transition-all duration-300">
-<button class="w-full py-3 bg-primary text-white font-bold rounded-lg shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
-<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Quick Add
-                            </button>
-</div>
-<div class="absolute top-4 left-4 px-3 py-1 bg-primary text-white text-[10px] font-black uppercase rounded">Sale</div>
-</div>
-<div class="p-5">
-<p class="text-xs font-bold text-primary/70 uppercase tracking-widest mb-1">Audio</p>
-<h4 class="text-lg font-bold group-hover:text-primary transition-colors">Sonic Buds Z2</h4>
-<p class="text-slate-500 dark:text-slate-400 text-sm mb-3">Spatial Audio • ANC</p>
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-2">
-<span class="text-xl font-800">$149.00</span>
-<span class="text-sm text-slate-400 line-through">$199.00</span>
-</div>
-<div class="flex items-center text-amber-500">
-<span class="material-symbols-outlined text-sm fill-1">star</span>
-<span class="text-xs font-bold ml-1 text-slate-600 dark:text-slate-400">4.8</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Product Card 3 -->
-<div class="product-card group bg-white dark:bg-slate-900/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800 transition-all hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1">
-<div class="relative aspect-square overflow-hidden bg-slate-50 dark:bg-slate-800/50">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist laptop with metallic finish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGYK9xKaJrSvNy0ABKaLQoZNDaIswBu90yYzVCaNoq_peAPyq6gu6GyLmFMCa8LXu-sOJSHbwnkEmaxxz4HUFzkmBolUMMnyWJyZnZDSzDna-XWsHwTDCjNW1RubAA9_cLggiHvo25GHBNudktjtwDoy5Emc1NH_gUsuQTDhrFzqYKAYLyCi6h4cXQu1xiLwRVFa6pt1ej3RaP9WeVAjfe4BKbWnGhBed864jDQ0Pl7R4zMdPYv9EHTn0b68ibUL3fauZCNjPDv-g"/>
-<div class="quick-add absolute inset-x-4 bottom-4 opacity-0 transform translate-y-4 transition-all duration-300">
-<button class="w-full py-3 bg-primary text-white font-bold rounded-lg shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
-<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Quick Add
-                            </button>
-</div>
-</div>
-<div class="p-5">
-<p class="text-xs font-bold text-primary/70 uppercase tracking-widest mb-1">Computing</p>
-<h4 class="text-lg font-bold group-hover:text-primary transition-colors">PowerBook M3</h4>
-<p class="text-slate-500 dark:text-slate-400 text-sm mb-3">14-inch • 16GB RAM</p>
-<div class="flex items-center justify-between">
-<span class="text-xl font-800">$1,299.00</span>
-<div class="flex items-center text-amber-500">
-<span class="material-symbols-outlined text-sm fill-1">star</span>
-<span class="text-xs font-bold ml-1 text-slate-600 dark:text-slate-400">5.0</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Product Card 4 -->
-<div class="product-card group bg-white dark:bg-slate-900/50 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-800 transition-all hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1">
-<div class="relative aspect-square overflow-hidden bg-slate-50 dark:bg-slate-800/50">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Futuristic VR headset design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKK2SOK0UDDza5wr7al7nmuh1H1z3pQLQSGJPlLzidl4luhAXJjNdFncmVpu6R44YmG63uu9Bi-YxZ48B1pxAlyTVJvVazVwOflXkCsGXtPyyjgacbzX5OmNmo6qn1X6XEu2qoBALqWtCtb7-uXq8oE-T0s0Js0YPkNQfkUiCRJZpA76_Y78VWzxpmAUCdVAwPvhJuAaGmzVOUXxOCUUTahm3p0WWUn8w6-Q_eV7keZHC4C50iFEpRS9fkIAhx7d8dNllPk3A1cDE"/>
-<div class="quick-add absolute inset-x-4 bottom-4 opacity-0 transform translate-y-4 transition-all duration-300">
-<button class="w-full py-3 bg-primary text-white font-bold rounded-lg shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
-<span class="material-symbols-outlined text-sm">add_shopping_cart</span> Quick Add
-                            </button>
-</div>
-</div>
-<div class="p-5">
-<p class="text-xs font-bold text-primary/70 uppercase tracking-widest mb-1">Reality</p>
-<h4 class="text-lg font-bold group-hover:text-primary transition-colors">Vision VR Glass</h4>
-<p class="text-slate-500 dark:text-slate-400 text-sm mb-3">Mixed Reality • 4K OLED</p>
-<div class="flex items-center justify-between">
-<span class="text-xl font-800">$599.00</span>
-<div class="flex items-center text-amber-500">
-<span class="material-symbols-outlined text-sm fill-1">star</span>
-<span class="text-xs font-bold ml-1 text-slate-600 dark:text-slate-400">4.7</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Shop All Trigger -->
-<div class="mt-16 flex flex-col items-center">
-<button class="px-10 py-4 bg-transparent border-2 border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-white transition-all duration-300">
-                    Show All Products
-                </button>
-<p class="mt-4 text-slate-500 text-sm">Showing 4 of 32 results</p>
-</div>
+    <!-- Categories / Tabs -->    
+    <ul class="productsName flex pb-6 flex-wrap gap-5" id="Categories">
+        <li><a class="active py-4 text-sm hover:text-primary font-bold px-2" href="#" >all products</a></li>
+        <li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#" data-category="IPHONE">iphone</a></li>
+        <li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#" data-category="IPAD">ipad</a></li>
+        <li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#" data-category="MAC">mac</a></li>
+        <li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#" data-category="WATCH">apple watch</a></li>
+        <li><a class="py-4 text-sm font-medium hover:text-primary px-2" href="#" data-category="AIRPODS">airpods</a></li>
+    </ul>
+    <div class=" border-b border-slate-200 dark:border-slate-800 translate-y-7 md:-translate-y-3"></div>
+        <!-- <button class="md:hidden  items-center gap-2 font-bold text-primary group">
+            <span class="text-sm flex items-center gap-2">Filter<i class="fa-classic fa-solid fa-sliders"></i></span>
+        </button> -->
+    <!-- Product Grid -->
+    <div class="flex items-center justify-between mb-8 pt-8">
+        <h3 class="text-2xl font-bold">Featured Collection</h3>
+        <button class="text-primary font-bold text-sm hover:underline">View All</button>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="allproductsapp"></div>
+    <!-- Shop All Trigger -->
+    <div class="mt-16 flex flex-col items-center">
+        <a class="px-10 py-4 bg-transparent border-2 border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-white transition-all duration-300" href="products.html">
+            Show All Products
+        </a>
+        <p class="mt-4 text-slate-500 text-sm">Showing 8 of 32 results</p>
+    </div>
 </section>
 <!-- Value Props -->
 <section class="px-4 md:px-8 py-20 border-t border-slate-200 dark:border-slate-800 mt-20">
-<div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-<div class="space-y-4 flex flex-col items-center">
-<div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-3xl">local_shipping</span>
-</div>
-<h5 class="text-lg font-bold">Fast &amp; Free Shipping</h5>
-<p class="text-slate-500 text-sm max-w-xs">Enjoy free shipping on all orders over $100 within the continental US.</p>
-</div>
-<div class="space-y-4 flex flex-col items-center">
-<div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-3xl">support_agent</span>
-</div>
-<h5 class="text-lg font-bold">24/7 Expert Support</h5>
-<p class="text-slate-500 text-sm max-w-xs">Our tech specialists are available around the clock to help with any query.</p>
-</div>
-<div class="space-y-4 flex flex-col items-center">
-<div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-3xl">verified_user</span>
-</div>
-<h5 class="text-lg font-bold">Secure Payments</h5>
-<p class="text-slate-500 text-sm max-w-xs">Your security is our priority. We use industry-standard encryption protocols.</p>
-</div>
-</div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+        <div class="space-y-4 flex flex-col items-center">
+            <div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                <i class="fa-regular fa-truck text-2xl"></i>
+            </div>
+            <h5 class="text-lg font-bold">Fast &amp; Free Shipping</h5>
+            <p class="text-slate-500 text-sm max-w-xs">Enjoy free shipping on all orders over $100 worldwide </p>
+        </div>
+        <div class="space-y-4 flex flex-col items-center">
+            <div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                <i class="fa-solid fa-headset text-2xl"></i>
+            </div>
+            <h5 class="text-lg font-bold">24/7 Expert Support</h5>
+            <p class="text-slate-500 text-sm max-w-xs">Our tech specialists are available around the clock to help with any query</p>
+        </div>
+        <div class="space-y-4 flex flex-col items-center">
+            <div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                <i class="fa-solid fa-shield-halved text-2xl"></i>
+            </div>
+            <h5 class="text-lg font-bold">Secure Payments</h5>
+            <p class="text-slate-500 text-sm max-w-xs">Your security is our priority. We use industry-standard encryption protocols.</p>
+        </div>
+    </div>
 </section>
 <!-- Newsletter -->
 <section class="px-4 md:px-8 pb-20">
-<div class="bg-primary/5 dark:bg-primary/10 rounded-3xl p-8 md:p-16 flex flex-col items-center text-center space-y-8">
-<div class="space-y-2">
-<h3 class="text-3xl md:text-4xl font-900">Stay in the Loop.</h3>
-<p class="text-slate-500">Subscribe for early access to product launches and exclusive deals.</p>
-</div>
-<div class="w-full max-w-md flex flex-col sm:flex-row gap-2">
-<input class="flex-1 bg-white dark:bg-slate-800 border-none rounded-lg px-6 py-4 focus:ring-2 focus:ring-primary/20" placeholder="Enter your email" type="email"/>
-<button class="px-8 py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-colors">Subscribe</button>
-</div>
-<p class="text-[10px] text-slate-400 uppercase font-bold tracking-[0.2em]">No spam, just tech.</p>
-</div>
+    <div class="bg-primary/5 dark:bg-primary/10 rounded-3xl p-8 md:p-16 flex flex-col items-center text-center space-y-8">
+        <div class="space-y-2">
+            <h3 class="text-3xl md:text-4xl font-900">Stay in the Loop.</h3>
+            <p class="text-slate-500">Subscribe for early access to product launches and exclusive deals.</p>
+        </div>
+        <div class="w-full max-w-md flex flex-col sm:flex-row gap-2">
+            <input class="flex-1 bg-white dark:bg-slate-800 border-none rounded-lg px-6 py-4 focus:ring-2 focus:ring-primary/20" placeholder="Enter your email" type="email"/>
+            <button class="px-8 py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-colors">Subscribe</button>
+        </div>
+        <p class="text-[10px] text-slate-400 uppercase font-bold tracking-[0.2em]">No spam, just tech.</p>
+    </div>
 </section>
 <!-- Minimalist Footer -->
 <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 px-6 lg:px-20 py-12">
-<div class="max-w-[1440px] mx-auto">
-<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 mb-12">
-<div class="col-span-2 space-y-4">
-<div class="flex items-center gap-3">
-<div class="size-8 bg-primary rounded flex items-center justify-center text-white">
-<span class="material-symbols-outlined text-sm">bolt</span>
-</div>
-<h1 class="text-lg font-900 tracking-tight text-primary">TECHCORE</h1>
-</div>
-<p class="text-slate-500 text-sm max-w-xs">Building the bridge between today's lifestyle and tomorrow's technology.</p>
-<div class="flex gap-4">
-<a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
-<a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
-<a class="text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">hub</span></a>
-</div>
-</div>
-<div class="space-y-4">
-<h6 class="font-bold text-sm">Shop</h6>
-<ul class="text-sm text-slate-500 space-y-2">
-<li><a class="hover:text-primary" href="#">Wearables</a></li>
-<li><a class="hover:text-primary" href="#">Audio</a></li>
-<li><a class="hover:text-primary" href="#">Computing</a></li>
-<li><a class="hover:text-primary" href="#">Gaming</a></li>
-</ul>
-</div>
-<div class="space-y-4">
-<h6 class="font-bold text-sm">Support</h6>
-<ul class="text-sm text-slate-500 space-y-2">
-<li><a class="hover:text-primary" href="#">Order Tracking</a></li>
-<li><a class="hover:text-primary" href="#">Returns</a></li>
-<li><a class="hover:text-primary" href="#">FAQs</a></li>
-<li><a class="hover:text-primary" href="#">Warranty</a></li>
-</ul>
-</div>
-<div class="space-y-4">
-<h6 class="font-bold text-sm">Company</h6>
-<ul class="text-sm text-slate-500 space-y-2">
-<li><a class="hover:text-primary" href="#">About Us</a></li>
-<li><a class="hover:text-primary" href="#">Sustainability</a></li>
-<li><a class="hover:text-primary" href="#">Careers</a></li>
-<li><a class="hover:text-primary" href="#">Press</a></li>
-</ul>
-</div>
-<div class="space-y-4">
-<h6 class="font-bold text-sm">Legal</h6>
-<ul class="text-sm text-slate-500 space-y-2">
-<li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
-<li><a class="hover:text-primary" href="#">Terms of Service</a></li>
-<li><a class="hover:text-primary" href="#">Cookie Policy</a></li>
-</ul>
-</div>
-</div>
-<div class="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-medium">
-<p>© 2024 TechCore E-commerce. All rights reserved.</p>
-<div class="flex gap-6">
-<span>Designed for High Performance</span>
-<div class="flex gap-2">
-<span class="material-symbols-outlined text-lg">payments</span>
-<span class="material-symbols-outlined text-lg">credit_card</span>
-</div>
-</div>
-</div>
-</div>
+    <div class="max-w-[1440px] mx-auto">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 mb-12">
+            <div class="col-span-2 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+                        <i class="fa-brands fa-apple"></i>
+                    </div>
+                    <h3 class="text-lg font-900 tracking-tight text-primary">TECH<span class="text-black dark:text-gray-100">CORE</span></h3>
+                </div>
+                <p class="text-slate-500 text-sm max-w-xs">Building the bridge between today's lifestyle and tomorrow's technology.</p>
+                <div class="flex gap-4 text-xl">
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-solid fa-earth-americas"></i></a>
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-solid fa-at"></i></a>
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-brands fa-hubspot"></i></a>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <h6 class="font-bold text-sm">Shop</h6>
+                <ul class="text-sm text-slate-500 space-y-2">
+                    <li><a class="hover:text-primary" href="#">Wearables</a></li>
+                    <li><a class="hover:text-primary" href="#">Audio</a></li>
+                    <li><a class="hover:text-primary" href="#">Computing</a></li>
+                    <li><a class="hover:text-primary" href="#">Gaming</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h6 class="font-bold text-sm">Support</h6>
+                <ul class="text-sm text-slate-500 space-y-2">
+                    <li><a class="hover:text-primary" href="#">Order Tracking</a></li>
+                    <li><a class="hover:text-primary" href="#">Returns</a></li>
+                    <li><a class="hover:text-primary" href="#">FAQs</a></li>
+                    <li><a class="hover:text-primary" href="#">Warranty</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h6 class="font-bold text-sm">Company</h6>
+                <ul class="text-sm text-slate-500 space-y-2">
+                    <li><a class="hover:text-primary" href="#">About Us</a></li>
+                    <li><a class="hover:text-primary" href="#">Sustainability</a></li>
+                    <li><a class="hover:text-primary" href="#">Careers</a></li>
+                    <li><a class="hover:text-primary" href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h6 class="font-bold text-sm">Legal</h6>
+                <ul class="text-sm text-slate-500 space-y-2">
+                    <li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+                    <li><a class="hover:text-primary" href="#">Terms of Service</a></li>
+                    <li><a class="hover:text-primary" href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-medium">
+            <p>&copy;2026 TechCore E-commerce. All rights reserved.</p>
+            <div class="flex gap-6">
+                <span>Designed for High Performance</span>
+                <div class="flex gap-3 text-lg">
+                    <i class="fa-brands fa-amazon-pay"></i>
+                    <i class="fa-solid fa-credit-card"></i>
+                </div>
+            </div>
+        </div>
+    </div>
 </footer>
 <script src="Js/script.js"></script>
 <script src="Js/language.js"></script>

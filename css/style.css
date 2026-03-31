@@ -23,3 +23,8 @@ main , section{
     border-bottom:3px solid #007f80 ;
 
 }
+h1{
+  font-family: "Public Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}

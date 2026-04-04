@@ -33,114 +33,19 @@
             },
         }
     </script>
-    <style>
-        .glass-header {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        .dark .glass-header {
-            background: rgba(0, 13, 13, 0.85);
-        }
-        
-        /* Smooth Hero Section */
-        .hero-gradient {
-            background: linear-gradient(135deg, #ecfefe 0%, #e8f4f4 50%, #f0f7f7 100%);
-        }
-        .dark .hero-gradient {
-            background: linear-gradient(135deg, rgb(0, 0, 0) 0%, #001a1a 50%, #001414 100%);
-        }
-        
-        /* Product Card Styling */
-        .product-card {
-            background: white;
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
-        }
-        .dark .product-card {
-            background: #0f172a;
-            border-color: #1e293b;
-        }
-        .product-card:hover {
-            box-shadow: 0 20px 40px rgba(0, 127, 128, 0.15);
-            transform: translateY(-5px);
-        }
-        
-        /* Category Tab */
-        .category-tab {
-            position: relative;
-            transition: all 0.3s ease;
-        }
-        .category-tab.active {
-            color: #007f80;
-            font-weight: 700;
-        }
-        .category-tab.active::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: #007f80;
-        }
-        .category-tab:hover {
-            color: #007f80;
-        }
-        
-        /* Discount Badge */
-        .discount-badge {
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-        }
-        
-        /* Smooth Image Animation */
-        .hero-image-container {
-            position: relative;
-            overflow: hidden;
-        }
-        .hero-image {
-            will-change: transform;
-        }
-        
-        /* Price Styling */
-        .price-current {
-            color: #007f80;
-            font-weight: 700;
-        }
-        .price-old {
-            color: #94a3b8;
-            text-decoration: line-through;
-        }
-        
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #007f80;
-            border-radius: 4px;
-        }
-        
-        /* Soft shadows */
-        .soft-shadow {
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-        }
-    </style>
+
 </head>
 <body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden">
 
-    <!-- Sticky Glassmorphism Header -->
-    <header class="w-full h-20 border-b border-slate-200 glass-header dark:border-slate-800 flex items-center shadow-sm sticky top-0 z-50">
+    <header class="w-full h-16 border-b border-slate-200 glass-header  dark:border-slate-800 flex items-center  shadow-sm sticky top-0 z-50">
         <div class="containerHeader max-w-[1440px] mx-auto w-full flex items-center justify-between gap-4 md:gap-8 px-4">
+            <!-- logo header -->
             <div class="flex items-center gap-3 shrink-0">
                 <button class="lg:hidden text-2xl text-slate-700 dark:text-white" onclick="toggleresponsiveHeaderNav()">
                     <i class="fa-solid fa-bars"></i>
                 </button>
                 <div class="hidden lg:flex items-center justify-center gap-2">
-                    <div class="flex size-10 bg-primary rounded-lg items-center justify-center text-white shrink-0">
+                    <div class="flex size-10 bg-primary rounded-lg  items-center justify-center text-white shrink-0">
                         <i class="fa-brands fa-apple text-lg"></i>
                     </div>
                     <a href="/index.html">
@@ -148,45 +53,53 @@
                     </a>                
                 </div>
             </div> 
-            <nav class="hidden lg:block">
+            <!-- nav main -->
+            <nav class="hidden lg:block ">
                 <ul class="flex items-center gap-6 text-sm font-medium">
                     <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="about.html" data-key="AboutNav">About</a></li>
-                    <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" data-key="CategoriesNav">Categories</a></li>
-                    <li><a class="text-primary font-semibold whitespace-nowrap" href="offers.html" data-key="OffersNav">Offers</a></li>
+                    <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="products.html" data-key="productsNav">Products</a></li>
+                    <li><a class="text-primary" href="offers.html" data-key="OffersNav">Offers</a></li>
                     <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="contact.html" data-key="ContactusNav">Contact us</a></li>
                 </ul>
             </nav>
+            <!-- search product -->
             <div class="hidden md:flex flex-1 max-w-md">
                 <div class="relative group w-full">
                     <i class="fa-solid fa-magnifying-glass text-primary opacity-80 absolute top-1/2 -translate-y-1/2 left-3 text-sm"></i>
                     <input class="w-full bg-slate-100 dark:bg-slate-800 border border-primary/20 rounded-lg pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all" placeholder="Search devices..." type="text"/>
                 </div>
-            </div>
+            </div>                          
             <div class="flex items-center gap-1 md:gap-4 TeamActionsHeader">
-                <div class="hidden sm:flex items-center gap-1 text-[10px] text-xs font-bold border-r border-slate-200 dark:border-slate-700 pr-2 mr-1 cursor-pointer">
+            <!-- EN AR language -->   
+                <div class=" items-center gap-1  text-xs font-bold border-r border-slate-200 dark:border-slate-700 pr-2 mr-1 cursor-pointer">
                     <button onclick="setLanguage('en')" class="px-2 py-1 hover:bg-primary/10 rounded">EN</button>
                     <button onclick="setLanguage('ar')" class="px-2 py-1 hover:bg-primary/10 rounded">AR</button>
                 </div>
-                <a class="flex items-center justify-center text-2xl p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9" onclick="document.documentElement.classList.toggle('dark')">
+                <!-- dark light mode  -->
+                <button class="flex items-center justify-center text-xl hover:bg-primary/10 rounded-full w-9 h-9 transition-all hover:scale-110" onclick="document.documentElement.classList.toggle('dark')">
                     <i class="bx bx-moon dark:hidden block"></i>
-                    <i class="bx bx-sun hidden dark:block"></i>
-                </a>
-                <a href="#" class="flex items-center justify-center relative p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9">
-                    <i class="bx bx-cart text-2xl"></i>
+                    <i class="bx bx-sun hidden dark:block "></i>
+                </button>
+                <!-- cart -->
+                <a href="#" class="hidden sm:flex items-center justify-center relative hover:bg-primary/10 rounded-full transition-all hover:scale-110 w-9 h-9 ">
+                    <i class="bx bx-cart text-xl"></i>
                     <span class="absolute top-0 right-0 w-3 bg-primary text-xs text-white flex items-center justify-center rounded-full font-bold">0</span>
                 </a>
-                <button class="flex items-center justify-center relative p-2 hover:bg-primary/10 rounded-full transition-colors w-9 h-9 cursor-pointer">
-                    <i class="bx bx-heart text-2xl"></i>
-                </button>
-                <div class="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden border border-slate-300 dark:border-slate-600">
+                <!-- favorite -->
+                <a class="hidden sm:flex items-center justify-center relative hover:bg-primary/10 rounded-full transition-all hover:scale-110 w-9 h-9 cursor-pointer">
+                    <i class="bx bx-heart text-xl"></i>
+                </a>
+                <!-- account -->
+                <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden border border-slate-300 dark:border-slate-600">
                     <img class="w-full h-full object-cover cursor-pointer" src="image/userProfile.webp" alt="user" loading="lazy" onclick="toggleAccount()">
                 </div>
-                <div class="hiddenDashboardAccount hidden w-64 md:w-80 p-6 bg-white rounded-2xl absolute top-20 right-1 shadow-2xl border border-slate-100 transition-all duration-300 ease-in-out z-50 dark:bg-slate-900 dark:text-gray-200 dark:border-slate-700" id="account">           
+                <!-- dashbourd account -->
+                <div class="hiddenDashboardAccount hidden w-64 md:w-80 p-6 bg-white rounded-2xl absolute top-20 right-1 shadow-2xl border border-slate-100 transition-all duration-300 ease-in-out z-50  dark:bg-slate-900 dark:text-gray-200 dark:border-slate-700" id="account">           
                     <div class="mb-5 pb-3 border-b border-slate-50 dark:border-slate-600">
-                        <div class="flex justify-between">
-                            <div class="font-bold text-xl flex items-center gap-2" data-key="AccountSettings">
+                        <div class=" flex justify-between">
+                            <div class="font-bold text-xl  flex items-center gap-2" data-key="AccountSettings">
                                 <span class="w-1.5 h-6 bg-[#007f80] rounded-full"></span>
-                                Account Settings                            
+                                Account Settings      
                             </div>
                             <span class="cursor-pointer" onclick="toggleAccount()">
                                 <i class="fa-solid fa-xmark"></i>
@@ -204,34 +117,53 @@
                             Create Account
                         </a>
                     </div>
-                </div>
-            </div>
-        </div>
+                </div><!-- hiddenDashboardAccount -->
+            </div><!-- TeamActionsHeader -->
+        </div><!-- containerHeader -->
     </header>
-
-    <!-- Mobile Menu -->
-    <div id="responsiveHeaderNav" class="fixed inset-0 bg-black/50 z-[60] hidden backdrop-blur-sm lg:hidden">
+     <div id="responsiveHeaderNav" class="fixed inset-0 bg-black/50 z-[60] hidden backdrop-blur-sm lg:hidden">
         <div class="containerResponsiveHeader w-3/4 h-full bg-white dark:bg-slate-900 p-6 container">
+            <!-- logo -->
             <div class="flex justify-between">
-                <div class="flex gap-2">
-                    <div class="flex size-10 bg-primary rounded-lg items-center justify-center text-white shrink-0">
+
+                <div class="flex gap-2 items-center">
+                    <div class="flex size-10 bg-primary rounded-lg  items-center justify-center text-white shrink-0">
                         <i class="fa-brands fa-apple text-lg"></i>
                     </div>
                     <a href="/index.html">
                         <p class="text-xl font-800 tracking-tight text-primary">TECH<span class="text-slate-900 dark:text-white">CORE</span></p>
                     </a>                
                 </div> 
-                <div onclick="toggleresponsiveHeaderNav()"><i class="fa-solid fa-xmark text-xl"></i></div>                       
+                <div onclick="toggleresponsiveHeaderNav()"><a href="" ><i class="fa-solid fa-xmark"></i></a></div>                       
             </div>
             <br>
+            <!-- nav -->
             <ul class="flex flex-col gap-6 text-base font-medium">
-                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="about.html">About</a></li>
-                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#">Categories</a></li>
-                <li><a class="text-primary font-semibold whitespace-nowrap" href="offers.html">Offers</a></li>
-                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="contact.html">Contact us</a></li>
+                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="about.html"  data-key="AboutNav">About</a></li>
+                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="products.html"  data-key="productsNav">Products</a></li>
+                <li><a class="text-primary" href="offers.html"  data-key="OffersNav">Offers</a></li>
+                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="contact.html"  data-key="ContactusNav">Contact us</a></li>
+                <li class="flex items-center gap-2 text-xs">
+                <!-- cart -->
+                <a href="#" class="flex items-center justify-center relative hover:bg-primary/10 rounded-full transition-colors w-9 h-9">
+                    <i class="bx bx-cart text-2xl"></i>
+                    <span class="absolute top-0 right-0 w-3 bg-primary text-xs text-white flex items-center justify-center rounded-full font-bold">0</span>
+                </a>    
+                <!-- favorite -->
+                <a class="flex items-center justify-center relative hover:bg-primary/10 rounded-full transition-colors w-9 h-9 cursor-pointer">
+                    <i class="bx bx-heart text-2xl"></i>
+                </a>            
+                </li>
             </ul>
-        </div>
-    </div>
+            <!-- search -->
+            <div class="flex flex-1 max-w-md">
+                <div class="relative group w-full">
+                    <i class="fa-solid fa-magnifying-glass text-primary opacity-80 absolute top-1/2 -translate-y-1/2 left-3 text-sm"></i>
+                    <input class="w-full bg-slate-100 dark:bg-slate-800 border border-primary/20 rounded-lg pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all" placeholder="Search devices..." type="text"/>
+                </div>
+            </div>
+        </div><!-- containerResponsiveHeader -->
+    </div><!-- responsiveHeaderNav -->
 
     <!-- Hero Section - Clean & Eye-Friendly -->
     <main class="hero-gradient min-h-screen flex items-center relative overflow-hidden border border-primary/5">
@@ -247,7 +179,7 @@
                         <i class="fa-solid fa-tags"></i>
                         Special Offers Up To 50% Off
                     </div>
-                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-slate-900 dark:text-white">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight text-slate-900 dark:text-white">
                         Premium Apple <br>
                         <span class="text-primary">Deals & Offers</span>
                     </h1>
@@ -739,79 +671,77 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 px-6 lg:px-20 py-12">
-        <div class="max-w-[1440px] mx-auto">
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 mb-12">
-                <div class="col-span-2 space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="size-8 bg-primary rounded flex items-center justify-center text-white">
-                            <i class="fa-brands fa-apple"></i>
-                        </div>
-                        <h3 class="text-lg font-bold tracking-tight text-primary">TECH<span class="text-black dark:text-gray-100">CORE</span></h3>
+<!-- Minimalist Footer -->
+<footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 px-6 lg:px-20 py-12">
+    <div class="max-w-[1440px] mx-auto">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 mb-12">
+            <div class="col-span-2 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="size-8 bg-primary rounded flex items-center justify-center text-white">
+                        <i class="fa-brands fa-apple"></i>
                     </div>
-                    <p class="text-slate-500 text-sm max-w-xs">Building the bridge between today's lifestyle and tomorrow's technology.</p>
-                    <div class="flex gap-4 text-xl">
-                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-solid fa-earth-americas"></i></a>
-                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-solid fa-at"></i></a>
-                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-brands fa-hubspot"></i></a>
-                    </div>
+                    <h3 class="text-lg font-900 tracking-tight text-primary">TECH<span class="text-black dark:text-gray-100">CORE</span></h3>
                 </div>
-                <div class="space-y-4">
-                    <h6 class="font-bold text-sm">Shop</h6>
-                    <ul class="text-sm text-slate-500 space-y-2">
-                        <li><a class="hover:text-primary" href="#">Wearables</a></li>
-                        <li><a class="hover:text-primary" href="#">Audio</a></li>
-                        <li><a class="hover:text-primary" href="#">Computing</a></li>
-                        <li><a class="hover:text-primary" href="#">Gaming</a></li>
-                    </ul>
-                </div>
-                <div class="space-y-4">
-                    <h6 class="font-bold text-sm">Support</h6>
-                    <ul class="text-sm text-slate-500 space-y-2">
-                        <li><a class="hover:text-primary" href="#">Order Tracking</a></li>
-                        <li><a class="hover:text-primary" href="#">Returns</a></li>
-                        <li><a class="hover:text-primary" href="#">FAQs</a></li>
-                        <li><a class="hover:text-primary" href="#">Warranty</a></li>
-                    </ul>
-                </div>
-                <div class="space-y-4">
-                    <h6 class="font-bold text-sm">Company</h6>
-                    <ul class="text-sm text-slate-500 space-y-2">
-                        <li><a class="hover:text-primary" href="#">About Us</a></li>
-                        <li><a class="hover:text-primary" href="#">Sustainability</a></li>
-                        <li><a class="hover:text-primary" href="#">Careers</a></li>
-                        <li><a class="hover:text-primary" href="#">Press</a></li>
-                    </ul>
-                </div>
-                <div class="space-y-4">
-                    <h6 class="font-bold text-sm">Legal</h6>
-                    <ul class="text-sm text-slate-500 space-y-2">
-                        <li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
-                        <li><a class="hover:text-primary" href="#">Terms of Service</a></li>
-                        <li><a class="hover:text-primary" href="#">Cookie Policy</a></li>
-                    </ul>
+                <p class="text-slate-500 text-sm max-w-xs">Building the bridge between today's lifestyle and tomorrow's technology.</p>
+                <div class="flex gap-4 text-xl">
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-solid fa-earth-americas"></i></a>
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-solid fa-at"></i></a>
+                    <a class="text-slate-400 hover:text-primary transition-colors" href="#"><i class="fa-brands fa-hubspot"></i></a>
                 </div>
             </div>
-            <div class="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-medium">
-                <p>&copy;2026 TechCore E-commerce. All rights reserved.</p>
-                <div class="flex gap-6">
-                    <span>Designed for High Performance</span>
-                    <div class="flex gap-3 text-lg">
-                        <i class="fa-brands fa-amazon-pay"></i>
-                        <i class="fa-solid fa-credit-card"></i>
-                    </div>
+            <div class="space-y-4">
+                <h6 class="font-bold text-sm">Shop</h6>
+                <ul class="text-sm text-slate-500 space-y-2">
+                    <li><a class="hover:text-primary" href="#">Wearables</a></li>
+                    <li><a class="hover:text-primary" href="#">Audio</a></li>
+                    <li><a class="hover:text-primary" href="#">Computing</a></li>
+                    <li><a class="hover:text-primary" href="#">Gaming</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h6 class="font-bold text-sm">Support</h6>
+                <ul class="text-sm text-slate-500 space-y-2">
+                    <li><a class="hover:text-primary" href="#">Order Tracking</a></li>
+                    <li><a class="hover:text-primary" href="#">Returns</a></li>
+                    <li><a class="hover:text-primary" href="#">FAQs</a></li>
+                    <li><a class="hover:text-primary" href="#">Warranty</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h6 class="font-bold text-sm">Company</h6>
+                <ul class="text-sm text-slate-500 space-y-2">
+                    <li><a class="hover:text-primary" href="#">About Us</a></li>
+                    <li><a class="hover:text-primary" href="#">Sustainability</a></li>
+                    <li><a class="hover:text-primary" href="#">Careers</a></li>
+                    <li><a class="hover:text-primary" href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h6 class="font-bold text-sm">Legal</h6>
+                <ul class="text-sm text-slate-500 space-y-2">
+                    <li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+                    <li><a class="hover:text-primary" href="#">Terms of Service</a></li>
+                    <li><a class="hover:text-primary" href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-medium">
+            <p>&copy;2026 TechCore E-commerce. All rights reserved.</p>
+            <div class="flex gap-6">
+                <span>Designed for High Performance</span>
+                <div class="flex gap-3 text-lg">
+                    <i class="fa-brands fa-amazon-pay"></i>
+                    <i class="fa-solid fa-credit-card"></i>
                 </div>
             </div>
         </div>
-    </footer>
+    </div>
+</footer>
 
     <!-- AOS Script -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
     <script src="Js/script.js"></script>
     <script src="Js/language.js"></script>
-    
     <script>
         // Initialize AOS
         AOS.init({
@@ -848,15 +778,6 @@
                 scale: 1,
                 duration: 0.5,
                 ease: "power2.out"
-            });
-        });
-
-        // Category Tab Switching
-        document.querySelectorAll('.category-tab').forEach(tab => {
-            tab.addEventListener('click', (e) => {
-                e.preventDefault();
-                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
             });
         });
     </script>

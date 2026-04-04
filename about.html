@@ -32,8 +32,7 @@
 </head>
 <body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden">
 
-<!-- Sticky Glassmorphism Header -->
-    <header class="w-full h-20 border-b border-slate-200 glass-header  dark:border-slate-800 flex items-center  shadow-sm sticky top-0 z-50">
+    <header class="w-full h-16 border-b border-slate-200 glass-header  dark:border-slate-800 flex items-center  shadow-sm sticky top-0 z-50">
         <div class="containerHeader max-w-[1440px] mx-auto w-full flex items-center justify-between gap-4 md:gap-8 px-4">
             <!-- logo header -->
             <div class="flex items-center gap-3 shrink-0">
@@ -50,37 +49,37 @@
                 </div>
             </div> 
             <!-- nav main -->
-            <nav class="hidden lg:block">
+            <nav class="hidden lg:block ">
                 <ul class="flex items-center gap-6 text-sm font-medium">
                     <li><a class="text-primary" href="about.html" data-key="AboutNav">About</a></li>
-                    <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" data-key="CategoriesNav">Categories</a></li>
+                    <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="products.html" data-key="productsNav">Products</a></li>
                     <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="offers.html" data-key="OffersNav">Offers</a></li>
                     <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="contact.html" data-key="ContactusNav">Contact us</a></li>
                 </ul>
             </nav>
-            <!-- Action Header -->
+                        
             <div class="flex items-center gap-1 md:gap-4 TeamActionsHeader">
             <!-- EN AR language -->   
-                <div class="hidden sm:flex items-center gap-1 text-[10px] text-xs font-bold border-r border-slate-200 dark:border-slate-700 pr-2 mr-1 cursor-pointer">
+                <div class=" items-center gap-1  text-xs font-bold border-r border-slate-200 dark:border-slate-700 pr-2 mr-1 cursor-pointer">
                     <button onclick="setLanguage('en')" class="px-2 py-1 hover:bg-primary/10 rounded">EN</button>
                     <button onclick="setLanguage('ar')" class="px-2 py-1 hover:bg-primary/10 rounded">AR</button>
                 </div>
                 <!-- dark light mode  -->
-                <a class="flex items-center justify-center text-2xl hover:bg-primary/10 rounded-full transition-colors w-9 h-9" onclick="document.documentElement.classList.toggle('dark')">
+                <button class="flex items-center justify-center text-xl hover:bg-primary/10 rounded-full w-9 h-9 transition-all hover:scale-110" onclick="document.documentElement.classList.toggle('dark')">
                     <i class="bx bx-moon dark:hidden block"></i>
                     <i class="bx bx-sun hidden dark:block "></i>
-                </a>
+                </button>
                 <!-- cart -->
-                <a href="#" class="flex items-center justify-center relative hover:bg-primary/10 rounded-full transition-colors w-9 h-9">
-                    <i class="bx bx-cart text-2xl"></i>
+                <a href="#" class="hidden sm:flex items-center justify-center relative hover:bg-primary/10 rounded-full transition-all hover:scale-110 w-9 h-9 ">
+                    <i class="bx bx-cart text-xl"></i>
                     <span class="absolute top-0 right-0 w-3 bg-primary text-xs text-white flex items-center justify-center rounded-full font-bold">0</span>
                 </a>
                 <!-- favorite -->
-                <a class="flex items-center justify-center relative  hover:bg-primary/10 rounded-full transition-colors w-9 h-9 cursor-pointer">
-                    <i class="bx bx-heart text-2xl"></i>
+                <a class="hidden sm:flex items-center justify-center relative hover:bg-primary/10 rounded-full transition-all hover:scale-110 w-9 h-9 cursor-pointer">
+                    <i class="bx bx-heart text-xl"></i>
                 </a>
                 <!-- account -->
-                <div class="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden border border-slate-300 dark:border-slate-600">
+                <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden border border-slate-300 dark:border-slate-600">
                     <img class="w-full h-full object-cover cursor-pointer" src="image/userProfile.webp" alt="user" loading="lazy" onclick="toggleAccount()">
                 </div>
                 <!-- dashbourd account -->
@@ -89,7 +88,7 @@
                         <div class=" flex justify-between">
                             <div class="font-bold text-xl  flex items-center gap-2" data-key="AccountSettings">
                                 <span class="w-1.5 h-6 bg-[#007f80] rounded-full"></span>
-                                Account Settings                            
+                                Account Settings      
                             </div>
                             <span class="cursor-pointer" onclick="toggleAccount()">
                                 <i class="fa-solid fa-xmark"></i>
@@ -116,7 +115,7 @@
             <!-- logo -->
             <div class="flex justify-between">
 
-                <div class="flex gap-2">
+                <div class="flex gap-2 items-center">
                     <div class="flex size-10 bg-primary rounded-lg  items-center justify-center text-white shrink-0">
                         <i class="fa-brands fa-apple text-lg"></i>
                     </div>
@@ -124,28 +123,27 @@
                         <p class="text-xl font-800 tracking-tight text-primary">TECH<span class="text-slate-900 dark:text-white">CORE</span></p>
                     </a>                
                 </div> 
-                <div class="" onclick="toggleresponsiveHeaderNav()"><a href="" ><i class="fa-solid fa-xmark"></i></a></div>                       
+                <div onclick="toggleresponsiveHeaderNav()"><a href="" ><i class="fa-solid fa-xmark"></i></a></div>                       
             </div>
             <br>
             <!-- nav -->
             <ul class="flex flex-col gap-6 text-base font-medium">
-                <li><a class="text-primary" href="about.html" data-key="AboutNav">About</a></li>
-                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#" data-key="CategoriesNav">Categories</a></li>
-                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="offers.html" data-key="OffersNav">Offers</a></li>
-                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="contact.html" data-key="ContactusNav">Contact us</a></li>
-                <li class="flex items-center gap-1 text-xs">
-                    <button onclick="setLanguage('en')" class="px-2 py-1 hover:bg-primary/10 rounded">EN</button>
-                    <button onclick="setLanguage('ar')" class="px-2 py-1 hover:bg-primary/10 rounded">AR</button>
+                <li><a class="text-primary" href="about.html"  data-key="AboutNav">About</a></li>
+                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="#"  data-key="productsNav">Products</a></li>
+                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="offers.html"  data-key="OffersNav">Offers</a></li>
+                <li><a class="hover:text-primary transition-colors whitespace-nowrap" href="contact.html"  data-key="ContactusNav">Contact us</a></li>
+                <li class="flex items-center gap-2 text-xs">
+                <!-- cart -->
+                <a href="#" class="flex items-center justify-center relative hover:bg-primary/10 rounded-full transition-colors w-9 h-9">
+                    <i class="bx bx-cart text-2xl"></i>
+                    <span class="absolute top-0 right-0 w-3 bg-primary text-xs text-white flex items-center justify-center rounded-full font-bold">0</span>
+                </a>    
+                <!-- favorite -->
+                <a class="flex items-center justify-center relative hover:bg-primary/10 rounded-full transition-colors w-9 h-9 cursor-pointer">
+                    <i class="bx bx-heart text-2xl"></i>
+                </a>            
                 </li>
             </ul>
-            <br>
-            <!-- EN AR language -->
-            <div class="flex flex-1 max-w-md">
-                <div class="relative group w-full">
-                    <i class="fa-solid fa-magnifying-glass text-primary opacity-80 absolute top-1/2 -translate-y-1/2 left-3 text-sm"></i>
-                    <input class="w-full bg-slate-100 dark:bg-slate-800 border border-primary/20 rounded-lg pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary/20 text-sm outline-none transition-all" placeholder="Search devices..." type="text"/>
-                </div>
-            </div>
         </div><!-- containerResponsiveHeader -->
     </div><!-- responsiveHeaderNav -->
 

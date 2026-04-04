@@ -3,7 +3,7 @@ const transition = {
 // ==============< index.html >==========================
         // header nav
         AboutNav : "المزيد",
-        CategoriesNav : "المنتجات" ,
+        productsNav : "المنتجات" ,
         OffersNav : "عروضنا",
         ContactusNav : "تواصل معنا",
         // Account
@@ -38,7 +38,7 @@ const transition = {
     en:{
         // header nav
         AboutNav : "About",
-        CategoriesNav : "Categories",
+        productsNav : "Products",
         OffersNav : "Offers",
         ContactusNav : "Contact us",
         // Account

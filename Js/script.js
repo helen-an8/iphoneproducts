@@ -127,7 +127,7 @@ function renderproducts(products = allproducts){
         <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 p-9" data-alt="Minimalist laptop with metallic finish" loading="lazy" src="${product.image}"/>
           <div class="quick-add absolute inset-x-4 bottom-4 opacity-0 transform translate-y-4 transition-all duration-300">
             <button class="w-full py-3 bg-primary text-white font-bold rounded-lg shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
-              <a class="material-symbols-outlined text-sm">add_shopping_cart</a> Quick Add
+              <i class="fa-solid fa-cart-plus"></i> Quick Add
             </button>
           </div>
         </div>
